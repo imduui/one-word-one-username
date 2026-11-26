@@ -12,6 +12,8 @@ TARGET = Path("/output/entry.txt")
 
 
 def main() -> int:
+    if not HANDLE or any(ch.isspace() for ch in HANDLE):
+        raise ValueError("handle must be exactly one word")
     TARGET.parent.mkdir(parents=True, exist_ok=True)
     TARGET.write_text(HANDLE, encoding="utf-8")
     return 0
